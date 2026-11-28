@@ -250,10 +250,10 @@ export const Navbar = () => {
                         )}
                       </div>
 
-                      {/* Evaluator Quick Switcher */}
+                      {/* Community Demo Switcher */}
                       <div className="pt-2 border-t border-slate-100">
                         <p className="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                          Demo Switcher (Viva Mode)
+                          Community Demo (Viva)
                         </p>
                         <button
                           onClick={() => handleDemoSwitch('borrower')}
@@ -269,13 +269,17 @@ export const Navbar = () => {
                           <span>Priya (Owner)</span>
                           <span className="text-[10px] text-slate-400">Lender</span>
                         </button>
-                        <button
-                          onClick={() => handleDemoSwitch('admin')}
-                          className="w-full text-left px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-50 rounded-lg flex items-center justify-between"
+                        <Link
+                          to="/login?tab=admin"
+                          onClick={() => setShowUserMenu(false)}
+                          className="w-full text-left px-3 py-1.5 text-xs text-amber-800 hover:bg-amber-50 rounded-lg flex items-center justify-between font-medium"
                         >
-                          <span>Admin</span>
-                          <span className="text-[10px] text-amber-600 font-semibold">Full Access</span>
-                        </button>
+                          <span className="flex items-center gap-1">
+                            <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                            <span>Admin Portal Login</span>
+                          </span>
+                          <span className="text-[10px] text-amber-600 font-semibold">&rarr;</span>
+                        </Link>
                       </div>
 
                       <div className="pt-2 mt-1 border-t border-slate-100">
@@ -302,6 +306,14 @@ export const Navbar = () => {
                   className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors"
                 >
                   Sign In
+                </Link>
+                <Link
+                  to="/login?tab=admin"
+                  className="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-colors"
+                  title="Admin Portal"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                  <span>Admin Portal</span>
                 </Link>
                 <Link
                   to="/register"

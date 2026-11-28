@@ -109,11 +109,11 @@ export const Home = () => {
             })}
           </div>
 
-          {/* Fast Demo Switcher Banner for Evaluator */}
+          {/* Community Fast Test Bar */}
           <div className="mt-10 p-3.5 max-w-2xl mx-auto bg-slate-900 text-white rounded-2xl shadow-lg border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span className="font-semibold text-slate-200">Viva Demo Quick Login:</span>
+              <span className="font-semibold text-slate-200">Community Quick Test:</span>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -128,12 +128,13 @@ export const Home = () => {
               >
                 Priya (Owner)
               </button>
-              <button
-                onClick={() => demoLogin('admin').then(() => navigate('/admin'))}
-                className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold border border-amber-500/40 transition-colors"
+              <Link
+                to="/login?tab=admin"
+                className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold border border-amber-500/40 transition-colors flex items-center gap-1"
               >
-                Admin Panel
-              </button>
+                <span>Admin Portal</span>
+                <span className="text-[10px] text-amber-400">&rarr;</span>
+              </Link>
             </div>
           </div>
         </div>

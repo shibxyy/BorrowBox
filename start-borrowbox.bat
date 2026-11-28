@@ -1,7 +1,7 @@
 @echo off
 title BorrowBox - Community Sharing & Borrowing Platform
 echo ========================================================
-echo   Starting BorrowBox (BCA FYUGP Mini Project)
+echo   Starting BorrowBox ( Mini Project)
 echo   "Don't Buy It. Borrow It. Share It. Reuse It."
 echo ========================================================
 echo.

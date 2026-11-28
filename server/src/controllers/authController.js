@@ -86,15 +86,21 @@ const login = async (req, res) => {
   }
 };
 
-// 1-Click Demo Login for Viva / Evaluator
+// Quick Demo Login for Viva / Testing (Restricted to community user accounts)
 const demoLogin = async (req, res) => {
   try {
-    const { role } = req.body; // 'admin', 'owner', 'borrower'
-    let user;
+    const { role } = req.body; // 'owner', 'borrower'
 
+    // Admin accounts must never be accessed via 1-click bypass
     if (role === 'admin') {
-      user = await queryOne("SELECT * FROM users WHERE role = 'admin' LIMIT 1");
-    } else if (role === 'borrower') {
+      return res.status(403).json({
+        success: false,
+        message: 'Admin accounts cannot be accessed via quick demo login. Please authenticate using Administrator credentials (Username/Password).'
+      });
+    }
+
+    let user;
+    if (role === 'borrower') {
       user = await queryOne("SELECT * FROM users WHERE email = 'rahul@example.com' LIMIT 1");
       if (!user) user = await queryOne("SELECT * FROM users WHERE role = 'user' ORDER BY id ASC LIMIT 1");
     } else {
@@ -112,7 +118,7 @@ const demoLogin = async (req, res) => {
 
     return res.json({
       success: true,
-      message: `Logged in as Demo ${user.name} (${user.role})!`,
+      message: `Logged in as Demo ${user.name}!`,
       token,
       user
     });
